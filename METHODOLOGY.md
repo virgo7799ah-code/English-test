@@ -46,3 +46,7 @@
 - `English_Exam_Coach.html` — صفحة التدريب التفاعلية، مستقلة وقابلة للفتح في متصفح حديث.
 - `Employment_and_Promotion_Exam_Rewritten.md` — إعادة كتابة الاختبار المصوّر.
 - `METHODOLOGY.md` — هذه الوثيقة.
+- `SOURCE_PROVENANCE_AND_TRAPS.md` — نتائج تقاطع نصوص الاختبار مع المصادر الإنجليزية، مع درجات الثقة وخريطة النكشات.
+- `SUPPLEMENTARY_TRAP_PRACTICE_40Q.md` — 40 سؤالًا تدريبيًا أصليًا مع مفتاح الإجابة والشرح العربي.
+- `TRAINING_PLAN_13_DAYS_DEC_2026.md` — خطة التدريب التراكمية وسجل النتائج.
+- `DAY_1_ASSIGNMENT_2026-12-18.md` — خطوات المحاكاة التشخيصية الأولى وسجلها.
