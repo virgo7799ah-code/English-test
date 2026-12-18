@@ -160,11 +160,11 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 /* ---------- plan ---------- */
 const mk=(m,t,fn)=>({m,t,fn});
 const LS=ids=>mk(10,'استماع: الحوار '+ids.join(' و'),()=>openListen(ids[0]));
-const LREV=()=>mk(10,'استماع: أعيدي حوارين لم تتقني أسئلتهما',()=>openListen());
+const LREV=()=>mk(10,'استماع: أعد حوارين لم تتقن أسئلتهما',()=>openListen());
 const RULE=(t,id)=>mk(15,'قراءة بطاقة القواعد: '+t,()=>openRules(id));
 const MOCK=(b,part,tt)=>mk(37,'محاكاة '+BNAME[b]+' · الجزء '+part+(part===1?' (الأسئلة 1–35)':' (الأسئلة 36–70)'),()=>startBank(b,'mock',part));
 const DUE=()=>mk(13,'مراجعة الأخطاء (تكرار متباعد)',()=>startDue());
-const NOTE=()=>mk(5,'سجّلي ثلاث نكشات جديدة في دفترك',null);
+const NOTE=()=>mk(5,'سجّل ثلاث نكشات جديدة في دفترك',null);
 const PLAN=[
  {d:'2026-12-19',t:'تشخيص (1/2) واستماع',steps:[LS([1,2]),MOCK(1,1),DUE()]},
  {d:'2026-12-20',t:'تشخيص (2/2) واستماع',steps:[LS([3,4]),MOCK(1,2),DUE()]},
@@ -176,7 +176,7 @@ const PLAN=[
  {d:'2026-12-26',t:'نموذج 3 (1/2)',steps:[LREV(),MOCK(6,1),DUE()]},
  {d:'2026-12-27',t:'نموذج 3 (2/2)',steps:[LREV(),MOCK(6,2),DUE()]},
  {d:'2026-12-28',t:'نموذج 4 (1/2)',steps:[LREV(),MOCK(7,1),DUE()]},
- {d:'2026-12-29',t:'المراجعة الأخيرة قبل الامتحان',steps:[mk(10,'استماع: أعيدي حوارين',()=>openListen()),mk(25,'مراجعة الأخطاء المتبقية',()=>startDue()),mk(15,'أضعف مواضيعك',()=>startWeak()),mk(10,'اقرئي نكشاتك في دفترك ثم نامي مبكرًا',null)]}
+ {d:'2026-12-29',t:'المراجعة الأخيرة قبل الامتحان',steps:[mk(10,'استماع: أعد حوارين',()=>openListen()),mk(25,'مراجعة الأخطاء المتبقية',()=>startDue()),mk(15,'أضعف مواضيعك',()=>startWeak()),mk(10,'اقرأ نكشاتك في دفترك ثم نم مبكرًا',null)]}
 ];
 let planSel=null;
 const EXAM='2026-12-30';
@@ -190,7 +190,7 @@ function runStep(k,i){const f=PLAN[k].steps[i].fn;if(f)f()}
 function planHTML(){
  if(planSel==null)planSel=planIdx();
  const p=PLAN[planSel],t=todayStr(),last=PLAN[PLAN.length-1].d;
- const note=t<PLAN[0].d?'تبدأ الخطة غدًا السبت 19 ديسمبر.':t===EXAM?'اليوم يوم الامتحان. راجعي نكشاتك فقط، ولا تفتحي موضوعًا جديدًا. بالتوفيق.':t>last?'انتهت أيام الخطة.':'';
+ const note=t<PLAN[0].d?'تبدأ الخطة غدًا السبت 19 ديسمبر.':t===EXAM?'اليوم يوم الامتحان. راجع نكشاتك فقط، ولا تفتح موضوعًا جديدًا. بالتوفيق.':t>last?'انتهت أيام الخطة.':'';
  const tot=p.steps.reduce((a,x)=>a+x.m,0);
  return `<div class="card"><div class="sec-title"><h3>خطة 11 يومًا · ساعة يوميًا</h3><span class="muted">19–29 ديسمبر · الامتحان الأربعاء 30</span></div>
  <div class="navgrid" style="margin:0 0 12px">${PLAN.map((x,k)=>`<button class="${dayDone(k)?'done':''} ${k===planSel?'cur':''}" onclick="planSel=${k};renderHome()" title="${x.d}">${k+1}</button>`).join('')}</div>
@@ -204,8 +204,8 @@ function planHTML(){
 function listenCard(){
  const done=LISTEN.filter(d=>S.lis[d.id]).length;
  return `<div class="card"><div class="sec-title"><h3>الاستماع: المحادثات اليومية الأساسية</h3><span class="muted">${done}/${LISTEN.length} حوارًا</span></div>
- <p class="muted" style="margin:0">14 حوارًا قصيرًا (مقهى، مطار، فندق، هاتف، طبيب، مقابلة عمل…). تسمعين أولًا ثم تجيبين، ثم يظهر النص والترجمة والعبارات المفيدة.</p>
- <div class="actions"><button class="btn" onclick="openListen()">افتحي قائمة الحوارات</button></div></div>`;
+ <p class="muted" style="margin:0">14 حوارًا قصيرًا (مقهى، مطار، فندق، هاتف، طبيب، مقابلة عمل…). تسمع أولًا ثم تجيبين، ثم يظهر النص والترجمة والعبارات المفيدة.</p>
+ <div class="actions"><button class="btn" onclick="openListen()">افتح قائمة الحوارات</button></div></div>`;
 }
 /* ---------- listening ---------- */
 const TTS=(()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}})();
@@ -220,7 +220,7 @@ function speak(text,sp,rate){return new Promise(res=>{try{
 function rate(){const r=$('lrate');return r?parseFloat(r.value):0.9}
 function hl(i){document.querySelectorAll('.tl').forEach((e,k)=>e.style.background=k===i?'var(--soft)':'transparent')}
 async function playAll(){
- if(!TTS){toast('هذا المتصفح لا يدعم النطق الصوتي. اقرئي النص بعد الإجابة.');return}
+ if(!TTS){toast('هذا المتصفح لا يدعم النطق الصوتي. اقرأ النص بعد الإجابة.');return}
  stopSpeech();const my=spk,d=LISTEN.find(x=>x.id===LI.id);LI.plays++;
  const pc=$('plays');if(pc)pc.textContent='مرات الاستماع: '+LI.plays;
  for(let i=0;i<d.l.length;i++){if(my!==spk)return;hl(i);await speak(d.l[i][1],d.l[i][0],rate());await sleep(300)}
@@ -232,9 +232,9 @@ function renderListen(id){
  stopSpeech();const el=$('v-listen');
  if(!id){
   el.innerHTML=`<div class="card"><div class="sec-title"><h3>الاستماع</h3><button class="btn sec sm" onclick="go(last)">رجوع</button></div>
-  <p class="muted" style="margin:0">اضغطي «استمعي» ثم أجيبي بلا نظر إلى النص. يمكنك تكرار الاستماع وإبطاء السرعة. الصوت من جهازك، وجودته تختلف من جهاز لآخر.</p>
-  ${TTS?'':'<div class="note">متصفحك لا يدعم النطق الصوتي، لذلك اقرئي النص وجاوبي ثم راجعي.</div>'}</div>
-  <div class="topics">${LISTEN.map(d=>{const r=S.lis[d.id];return `<div class="topic"><b>${d.id}. ${esc(d.t)}</b><small>${esc(d.e)}</small><span class="muted" style="font-size:12.5px">${r?'آخر نتيجة: '+r.c+'/'+r.n:'لم تُجرَّب بعد'}</span><div class="row"><button class="btn sm" onclick="renderListen(${d.id})">افتحي</button></div></div>`}).join('')}</div>`;
+  <p class="muted" style="margin:0">اضغط «استمع» ثم أجب بلا نظر إلى النص. يمكنك تكرار الاستماع وإبطاء السرعة. الصوت من جهازك، وجودته تختلف من جهاز لآخر.</p>
+  ${TTS?'':'<div class="note">متصفحك لا يدعم النطق الصوتي، لذلك اقرأ النص وجاوب ثم راجع.</div>'}</div>
+  <div class="topics">${LISTEN.map(d=>{const r=S.lis[d.id];return `<div class="topic"><b>${d.id}. ${esc(d.t)}</b><small>${esc(d.e)}</small><span class="muted" style="font-size:12.5px">${r?'آخر نتيجة: '+r.c+'/'+r.n:'لم تُجرَّب بعد'}</span><div class="row"><button class="btn sm" onclick="renderListen(${d.id})">افتح</button></div></div>`}).join('')}</div>`;
   return;
  }
  const d=LISTEN.find(x=>x.id===id);
@@ -246,15 +246,15 @@ function drawListen(d){
  const sc=Object.entries(LI.ans).filter(([k,v])=>v===d.q[k].a).length;
  el.innerHTML=`<div class="card"><div class="sec-title"><h3>${d.id}. ${esc(d.t)}</h3><button class="btn sec sm" onclick="renderListen()">كل الحوارات</button></div>
  <div class="muted en">${esc(d.e)} · ${d.sp.map(esc).join(' & ')}</div>
- <div class="controls"><button class="btn" onclick="playAll()">استمعي</button><button class="btn sec" onclick="stopSpeech();hl(-1)">إيقاف</button>
+ <div class="controls"><button class="btn" onclick="playAll()">استمع</button><button class="btn sec" onclick="stopSpeech();hl(-1)">إيقاف</button>
  <label class="muted">السرعة <select id="lrate"><option value="0.7">بطيئة</option><option value="0.9" selected>عادية</option><option value="1.1">سريعة</option></select></label>
  <span class="muted" id="plays">مرات الاستماع: ${LI.plays}</span></div>
- ${TTS?'':'<div class="note">لا يوجد نطق صوتي في هذا المتصفح، فاقرئي النص بعد الإجابة.</div>'}
+ ${TTS?'':'<div class="note">لا يوجد نطق صوتي في هذا المتصفح، فاقرأ النص بعد الإجابة.</div>'}
  <div style="margin-top:14px;display:grid;gap:14px">${d.q.map((q,qi)=>{const a=LI.ans[qi];const lk=a!==undefined;return `<div><div class="qtext" style="font-size:16px;margin:0 0 8px">${qi+1}. ${esc(q.q)}</div>
   <div class="options">${q.o.map((o,j)=>{let c='';if(lk){if(j===q.a)c='ok';else if(j===a)c='no'}return `<button class="option ${c}" ${lk?'disabled':''} onclick="lpick(${qi},${j})"><span class="l">${L2[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>
   ${lk?`<div class="coach"><span class="${a===q.a?'v ok':'v no'}">${a===q.a?'صحيح':'غير صحيح'}</span><span dir="auto">${esc(q.w)}</span></div>`:''}</div>`}).join('')}</div>
  ${all?`<div class="score" style="margin-top:14px"><strong>${sc} / ${n}</strong></div>`:`<div class="actions"><button class="btn ghost sm" onclick="LI.peek=true;drawListen(LISTEN.find(x=>x.id===LI.id))">أريد رؤية النص الآن</button></div>`}</div>
- ${(all||LI.peek)?`<div class="card"><div class="sec-title"><h3>النص والترجمة</h3><span class="muted">اضغطي على الجملة لسماعها وكرّريها بصوتك (shadowing)</span></div>
+ ${(all||LI.peek)?`<div class="card"><div class="sec-title"><h3>النص والترجمة</h3><span class="muted">اضغط على الجملة لسماعها وكرّرها بصوتك (shadowing)</span></div>
  ${d.l.map((x,i)=>`<div class="tl" style="padding:8px;border-radius:10px;cursor:pointer" onclick="playLine(${i})"><b class="en">${esc(d.sp[x[0]])}: ${esc(x[1])}</b><div class="muted">${esc(x[2])}</div></div>`).join('')}
  <div class="tablewrap" style="margin-top:12px"><table>${d.p.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>
  <div class="actions">${d.id<LISTEN.length?`<button class="btn" onclick="renderListen(${d.id+1})">الحوار التالي</button>`:''}<button class="btn sec" onclick="renderListen()">كل الحوارات</button></div></div>`:''}`;
@@ -310,9 +310,22 @@ function renderHome(){
    <div class="bar"><i class="${p==null?'':p<50?'low':p<75?'mid':''}" style="width:${p==null?0:p}%"></i></div>
    <span class="muted" style="font-size:12.5px">${p==null?'لم تبدأ بعد':p+'% · '+o.a+' محاولة'} · ${o.n} سؤال</span>
    <div class="row"><button class="btn sm" onclick="startTopic('${t.id}')">تدرّب</button><button class="btn sm sec" onclick="openRules('${t.id}')">القاعدة</button></div></div>`}).join('')}</div></div>
- <div class="card"><div class="sec-title"><h3>إدارة التقدم</h3></div>
-  <p class="muted" style="margin:0">أسئلة مستبعدة من الدرجة (ملتبسة في الصور الأصلية): ${QS.filter(q=>q.ambiguous).length}. تُعرض للتعلّم ولا تُحتسب.</p>
+ <div class="card"><div class="sec-title"><h3>نسخة احتياطية للتقدم</h3></div>
+  <p class="muted" style="margin:0 0 8px">يُحفظ تقدمك في هذا المتصفح فقط. إذا مسحتَ بيانات المتصفح أو فتحتَ الصفحة من جهاز آخر فسيبدأ التقدم من الصفر. انسخ نسخة احتياطية بعد كل جلسة واحفظها في ملاحظة أو رسالة لنفسك، ثم الصقها هنا لاسترجاعها.</p>
+  <textarea id="bk" rows="3" dir="ltr" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);color:var(--ink);font-size:12px" placeholder="الصق النسخة الاحتياطية هنا ثم اضغط استرجاع"></textarea>
+  <div class="actions"><button class="btn sm" onclick="exportData()">نسخ التقدم</button><button class="btn sm sec" onclick="importData()">استرجاع من النص</button></div>
+  <p class="muted" style="margin:12px 0 0">أسئلة مستبعدة من الدرجة (ملتبسة في الصور الأصلية): ${QS.filter(q=>q.ambiguous).length}. تُعرض للتعلّم ولا تُحتسب.</p>
   <div class="actions"><button class="btn ghost sm" id="resetBtn" onclick="resetProgress()">${resetArm?'اضغط مرة أخرى للتأكيد':'مسح التقدم المحفوظ'}</button></div></div>`;
+}
+function exportData(){
+ const j=JSON.stringify(S),ta=$('bk');ta.value=j;ta.focus();ta.select();
+ const manual=()=>toast('حدّد النص في الصندوق وانسخه يدويًا');
+ try{navigator.clipboard.writeText(j).then(()=>toast('تم النسخ. الصقه في ملاحظة تحفظها'),manual)}catch(e){manual()}
+}
+function importData(){
+ try{const o=JSON.parse($('bk').value);if(!o||typeof o!=='object'||!o.stats||!o.hist)throw 0;
+  S=Object.assign({stats:{},hist:[],done:{},lis:{}},o);save();renderHome();toast('تم استرجاع التقدم')}
+ catch(e){toast('النص غير صالح. الصق النسخة كاملة كما نسختها.')}
 }
 function resetProgress(){
  if(!resetArm){resetArm=true;renderHome();setTimeout(()=>{resetArm=false;if(!$('v-home').hidden)renderHome()},4000);return}
