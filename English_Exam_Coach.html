@@ -176,10 +176,12 @@ const PLAN=[
  {d:'2026-12-26',t:'نموذج 3 (1/2)',steps:[LREV(),MOCK(6,1),DUE()]},
  {d:'2026-12-27',t:'نموذج 3 (2/2)',steps:[LREV(),MOCK(6,2),DUE()]},
  {d:'2026-12-28',t:'نموذج 4 (1/2)',steps:[LREV(),MOCK(7,1),DUE()]},
- {d:'2026-12-29',t:'نموذج 4 (2/2) والإغلاق',steps:[LREV(),MOCK(7,2),DUE()]}
+ {d:'2026-12-29',t:'المراجعة الأخيرة قبل الامتحان',steps:[mk(10,'استماع: أعيدي حوارين',()=>openListen()),mk(25,'مراجعة الأخطاء المتبقية',()=>startDue()),mk(15,'أضعف مواضيعك',()=>startWeak()),mk(10,'اقرئي نكشاتك في دفترك ثم نامي مبكرًا',null)]}
 ];
 let planSel=null;
+const EXAM='2026-12-30';
 const todayStr=()=>new Date().toLocaleDateString('en-CA');
+const daysLeft=()=>Math.round((new Date(EXAM+'T00:00:00')-new Date(todayStr()+'T00:00:00'))/86400000);
 const stepKey=(k,i)=>PLAN[k].d+'#'+i;
 const dayDone=k=>PLAN[k].steps.every((_,i)=>S.done[stepKey(k,i)]);
 function planIdx(){const t=todayStr();const i=PLAN.findIndex(p=>p.d===t);if(i>=0)return i;if(t<PLAN[0].d)return 0;if(t>PLAN[PLAN.length-1].d)return PLAN.length-1;return 0}
@@ -188,9 +190,9 @@ function runStep(k,i){const f=PLAN[k].steps[i].fn;if(f)f()}
 function planHTML(){
  if(planSel==null)planSel=planIdx();
  const p=PLAN[planSel],t=todayStr(),last=PLAN[PLAN.length-1].d;
- const note=t<PLAN[0].d?'تبدأ الخطة غدًا السبت 19 ديسمبر.':t>last?'انتهت أيام الخطة الأحد عشر. يومي 30 و31 ديسمبر: مراجعة خفيفة لسجل الأخطاء فقط.':'';
+ const note=t<PLAN[0].d?'تبدأ الخطة غدًا السبت 19 ديسمبر.':t===EXAM?'اليوم يوم الامتحان. راجعي نكشاتك فقط، ولا تفتحي موضوعًا جديدًا. بالتوفيق.':t>last?'انتهت أيام الخطة.':'';
  const tot=p.steps.reduce((a,x)=>a+x.m,0);
- return `<div class="card"><div class="sec-title"><h3>خطة 11 يومًا · ساعة يوميًا</h3><span class="muted">19–29 ديسمبر</span></div>
+ return `<div class="card"><div class="sec-title"><h3>خطة 11 يومًا · ساعة يوميًا</h3><span class="muted">19–29 ديسمبر · الامتحان الأربعاء 30</span></div>
  <div class="navgrid" style="margin:0 0 12px">${PLAN.map((x,k)=>`<button class="${dayDone(k)?'done':''} ${k===planSel?'cur':''}" onclick="planSel=${k};renderHome()" title="${x.d}">${k+1}</button>`).join('')}</div>
  <b>اليوم ${planSel+1}${p.d===t?' (اليوم)':''} · ${esc(p.t)}</b> <span class="muted">· ${tot} دقيقة</span>
  ${note?`<div class="note">${esc(note)}</div>`:''}
@@ -287,7 +289,7 @@ function renderHome(){
   <div class="kpis"><div class="kpi"><b>${a?Math.round(c/a*100)+'%':'—'}</b><span>دقة إجاباتك</span></div>
   <div class="kpi"><b>${seen}/${tot}</b><span>أسئلة جرّبتها</span></div>
   <div class="kpi"><b>${due}</b><span>مستحقة للمراجعة</span></div>
-  <div class="kpi"><b>${lastH&&lastH.mock?lastH.pct+'%':'—'}</b><span>آخر محاكاة</span></div></div></div>
+  <div class="kpi"><b>${lastH&&lastH.mock?lastH.pct+'%':'—'}</b><span>آخر محاكاة</span></div><div class="kpi"><b>${Math.max(daysLeft(),0)}</b><span>يومًا للامتحان</span></div></div></div>
  ${planHTML()}
  ${listenCard()}
  <div class="grid2">
