@@ -102,7 +102,7 @@ td:first-child{direction:ltr;text-align:left;font-family:Arial,sans-serif}
 <div class="app" dir="rtl" id="app">
 <header class="top">
  <div class="brand"><div class="logo">E</div><div><h1>مدرّبي للامتحان</h1><p>English Exam Coach · Upper-Intermediate</p></div></div>
- <nav class="nav"><button class="btn sec sm" onclick="go('home')">الرئيسية</button><button class="btn sec sm" onclick="openListen()">الاستماع</button><button class="btn sec sm" onclick="openRules()">القواعد والنكشات</button></nav>
+ <nav class="nav"><button class="btn sec sm" onclick="go('home')">الرئيسية</button><button class="btn sm" onclick="saveNow()">حفظ التقدم</button><button class="btn sec sm" onclick="openListen()">الاستماع</button><button class="btn sec sm" onclick="openRules()">القواعد والنكشات</button></nav>
 </header>
 <section id="v-home" class="stack"></section>
 <section id="v-rules" class="stack" hidden></section>
@@ -362,6 +362,7 @@ async function ghPull(){
  }catch(e){toast(ghErr(e))}
 }
 function autoSync(){if(GH.t&&GH.auto)ghPush(true)}
+function saveNow(){go('home');exportData();setTimeout(()=>{const e=$('bk');if(e)e.scrollIntoView({block:'center'})},60)}
 function exportData(){
  const j=JSON.stringify(S),ta=$('bk');ta.value=j;ta.focus();ta.select();
  const manual=()=>toast('حدّد النص في الصندوق وانسخه يدويًا');
@@ -500,7 +501,7 @@ function finish(){
  const passLine=s.mock?`<span class="pass ${p>=PASS*100?'y':'n'}">${p>=PASS*100?'فوق درجة النجاح (50%)':'تحت درجة النجاح (50%)'}</span>`:'';
  const rows=Object.entries(per).sort((a,b)=>a[1].c/a[1].a-b[1].c/b[1].a);
  $('v-result').innerHTML=`<div class="card"><div class="score"><div class="muted">${esc(s.label)}</div><strong>${c} / ${n}</strong><div>${p}% ${passLine}</div></div>
- <div class="actions" style="justify-content:center"><button class="btn" ${wrong.length?'':'disabled'} onclick="retryWrong()">تدرّب على أخطاء هذه الجولة (${wrong.length})</button><button class="btn sec" onclick="go('home')">الرئيسية</button></div></div>
+ <div class="actions" style="justify-content:center"><button class="btn" ${wrong.length?'':'disabled'} onclick="retryWrong()">تدرّب على أخطاء هذه الجولة (${wrong.length})</button><button class="btn sec" onclick="go('home')">الرئيسية</button><button class="btn sec" onclick="saveNow()">احفظ تقدمك (نسخ)</button></div></div>
  <div class="card"><div class="sec-title"><h3>أداؤك حسب الموضوع</h3><span class="muted">الأضعف أولًا</span></div>
   <div class="topics">${rows.map(([id,o])=>{const q2=Math.round(o.c/o.a*100);return `<div class="topic"><b>${esc(TMAP[id].t)}</b><div class="bar"><i class="${q2<50?'low':q2<75?'mid':''}" style="width:${q2}%"></i></div><span class="muted" style="font-size:12.5px">${o.c}/${o.a} · ${q2}%</span><div class="row"><button class="btn sm sec" onclick="openRules('${id}')">القاعدة</button></div></div>`}).join('')}</div></div>
  <div class="card"><div class="sec-title"><h3>مراجعة الإجابات</h3><span class="muted" id="rvc"></span></div>
